@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Bella Flor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor, elegante, próximo
+   IDEA: a cartela de serviços do salão e a agenda da recepção
+   PICTURE: espelho redondo com flor, pente, tesoura e esmalte na bancada
+   COLOUR and TYPE: creme rosado, ameixa profunda e rosa; Playfair Display + Jost
+   LAYOUT: nav, cena, serviços por categoria com seleção, agenda, equipe, horários */
+:root{color-scheme:light;--bg:#fbf4f1;--card:#ffffff;--ink:#3a1631;--mute:#7a5a6f;--line:#efdcd6;--plum:#5b1f4c;--rose:#e0607e;--blush:#f6d9d3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Jost",system-ui,sans-serif;overflow-x:clip;padding-bottom:80px}
+a{color:inherit}
+h1,h2,.brand,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.6vw,58px)}
+h2{font-size:clamp(28px,3.8vw,40px);margin-bottom:8px}
+h3{margin:0;font-size:18px;font-weight:600}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 26px}
+nav{position:sticky;top:0;z-index:5;background:rgba(251,244,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{font-size:22px;text-decoration:none;color:var(--plum)}
+.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 12px;border-radius:99px;color:var(--mute);font-weight:500}
+.links a:hover{background:var(--blush);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;border:0;background:var(--plum);color:#fff;font:600 16px "Jost",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;border:2px solid var(--plum);color:var(--plum)}
+.btn.rose{background:var(--rose)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:var(--mute);max-width:44ch;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.scene{width:100%;height:auto;display:block}
+.petal{animation:sway 4s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom center}
+@keyframes sway{50%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.petal{animation:none}html{scroll-behavior:auto}}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.cat{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font:500 15px "Jost",sans-serif;cursor:pointer;color:var(--ink)}
+.cat[aria-selected=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.s{display:flex;gap:14px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.s[aria-pressed=true]{border-color:var(--rose);background:#fff4f6}
+.s .box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-weight:700}
+.s[aria-pressed=true] .box{background:var(--rose);border-color:var(--rose)}
+.s div{flex:1}
+.s small{display:block;color:var(--mute);font-size:14px}
+.s .pr{font:700 19px "Playfair Display",serif;color:var(--plum);white-space:nowrap}
+.agenda{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px}
+.picked{list-style:none;padding:0;margin:0}
+.picked li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.picked li span:last-child{white-space:nowrap;font-weight:600}
+.empty{color:var(--mute)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sum strong{font:700 28px "Playfair Display",serif;color:var(--plum)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select{font:16px "Jost",sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{min-height:44px;min-width:72px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:500 15px "Jost",sans-serif;cursor:pointer;color:var(--ink)}
+.slots button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.err{color:#b3261e;font-size:14px;font-weight:600;min-height:1em;margin:0}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.card svg{width:76px;height:76px;margin:0 auto 10px;display:block}
+.card p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.info .card{text-align:left}
+.hours{list-style:none;padding:0;margin:10px 0 0}
+.hours li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.hours li.today{font-weight:600;color:var(--rose)}
+.hours span:last-child{white-space:nowrap}
+footer{background:var(--plum);color:#f1d9e5;padding:26px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:6;display:none;align-items:center;justify-content:space-between;gap:12px;background:var(--plum);color:#fff;border-radius:99px;padding:8px 8px 8px 22px;box-shadow:0 10px 30px rgba(58,22,49,.3)}
+.bar.show{display:flex}
+@media(max-width:900px){.hero .wrap,.agenda{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc,.info,.row2{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}nav .btn{margin-left:auto;min-height:44px;padding:0 16px}}
+@media(min-width:901px){.bar{display:none!important}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#topo">Bella Flor</a>
+  <div class="links"><a href="#servicos">Serviços</a><a href="#agenda">Agendar</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a></div>
+  <a class="btn" href="#servicos">Agendar</a>
+</div></nav>
+
+<header class="band hero" id="topo"><div class="wrap">
+  <div>
+    <h1>Um tempo só seu, do cabelo às unhas.</h1>
+    <p>Corte, coloração, unhas, sobrancelha e maquiagem no mesmo lugar. Escolha os serviços, veja o valor e a duração, e marque o horário pelo WhatsApp.</p>
+    <div class="cta"><a class="btn" href="#servicos">Escolher serviços</a><a class="btn ghost" href="#contato">Horários</a></div>
+  </div>
+  <svg class="scene" viewBox="0 0 480 400" role="img" aria-label="Espelho redondo com flores, pente, tesoura e esmalte na bancada">
+    <defs>
+      <linearGradient id="mir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f1dfe6"/></linearGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c3a5"/><stop offset="1" stop-color="#b98a6a"/></linearGradient>
+      <linearGradient id="pol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c2405f"/><stop offset=".5" stop-color="#e0607e"/><stop offset="1" stop-color="#b13152"/></linearGradient>
+    </defs>
+    <rect width="480" height="400" rx="28" fill="#5b1f4c"/>
+    <circle cx="380" cy="70" r="120" fill="#6d2a5c"/>
+    <!-- espelho -->
+    <circle cx="210" cy="170" r="128" fill="url(#gold)"/>
+    <circle cx="210" cy="170" r="114" fill="url(#mir)"/>
+    <path d="M140 90 a100 100 0 0 1 60 -30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+    <path d="M150 230 L270 110" stroke="#fff" stroke-width="16" opacity=".5"/>
+    <!-- flores -->
+    <g transform="translate(330 250)">
+      <rect x="-24" y="10" width="48" height="60" rx="10" fill="#f6d9d3"/>
+      <path d="M0 10 C-6 -30 -20 -60 -36 -80 M0 10 C4 -30 10 -70 22 -96 M0 10 C10 -20 30 -40 46 -50" fill="none" stroke="#7aa36e" stroke-width="4"/>
+      <g class="petal"><circle cx="-36" cy="-86" r="16" fill="#e0607e"/><circle cx="-36" cy="-86" r="6" fill="#f6d9d3"/></g>
+      <g class="petal" style="animation-delay:1s"><circle cx="22" cy="-102" r="18" fill="#f39bb0"/><circle cx="22" cy="-102" r="7" fill="#fff"/></g>
+      <g class="petal" style="animation-delay:2s"><circle cx="48" cy="-54" r="14" fill="#e0607e"/><circle cx="48" cy="-54" r="5" fill="#f6d9d3"/></g>
+    </g>
+    <!-- bancada -->
+    <rect x="0" y="318" width="480" height="82" fill="#f6d9d3"/>
+    <rect x="0" y="318" width="480" height="8" fill="#fff" opacity=".6"/>
+    <!-- esmalte -->
+    <g transform="translate(90 268)"><rect x="-8" y="-22" width="16" height="26" rx="3" fill="#3a1631"/><rect x="-22" y="4" width="44" height="50" rx="12" fill="url(#pol)"/><rect x="-14" y="12" width="6" height="32" rx="3" fill="#fff" opacity=".4"/></g>
+    <!-- pente -->
+    <g transform="translate(170 336)"><rect x="0" y="0" width="120" height="14" rx="6" fill="#3a1631"/><path d="M8 14v14M18 14v14M28 14v14M38 14v14M48 14v14M58 14v14M68 14v14M78 14v14M88 14v14M98 14v14M108 14v14" stroke="#3a1631" stroke-width="4"/></g>
+    <!-- tesoura -->
+    <g transform="translate(360 350) rotate(-20)" fill="none" stroke="url(#gold)" stroke-width="5"><circle cx="0" cy="0" r="10"/><circle cx="0" cy="26" r="10"/><path d="M8 6 L60 26 M8 20 L60 0"/></g>
+  </svg>
+</div></header>
+
+<section class="band" id="servicos" style="padding-top:0"><div class="wrap">
+  <h2>Serviços</h2>
+  <p class="lead">Toque para selecionar um ou mais serviços. O total e o tempo aparecem na agenda.</p>
+  <div class="cats" role="tablist" id="cats"></div>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band" id="agenda" style="padding-top:0"><div class="wrap agenda">
+  <div class="panel">
+    <h2 style="font-size:30px">Seu atendimento</h2>
+    <ul class="picked" id="picked"></ul>
+    <div class="sum"><span id="dur">Duração: 0 min</span><strong id="tot">R$ 0</strong></div>
+  </div>
+  <div class="panel">
+    <label>Seu nome<input id="nome" autocomplete="name" placeholder="Ex.: Mariana"></label>
+    <div class="row2"><label>Profissional<select id="prof"><option>Sem preferência</option></select></label><label>Dia<input id="dia" type="date"></label></div>
+    <div><label style="margin-bottom:8px">Horário</label><div class="slots" id="slots"></div></div>
+    <p class="err" id="err"></p>
+    <button class="btn" id="enviar">Confirmar no WhatsApp</button>
+    <a class="btn rose" id="wa" href="#" hidden>Abrir WhatsApp com o pedido</a>
+  </div>
+</div></section>
+
+<section class="band" id="equipe" style="padding-top:0"><div class="wrap">
+  <h2>Nossa equipe</h2>
+  <p class="lead">Cada profissional com a sua especialidade.</p>
+  <div class="team" id="team"></div>
+</div></section>
+
+<section class="band" id="contato" style="padding-top:0"><div class="wrap info">
+  <div class="card"><h3>Horários</h3><ul class="hours" id="hours"></ul></div>
+  <div class="card"><h3>Onde estamos</h3><p>Rua das Hortênsias, 88, Jardim Primavera</p><p>WhatsApp: (43) 90000-0002</p><p>Instagram: @studiobellaflor</p><p><a href="https://www.google.com/maps/search/?api=1&query=Rua+das+Hortensias+88">Abrir no Google Maps</a></p></div>
+</div></section>
+
+<footer><div class="wrap"><span>© Studio Bella Flor</span><span>Site de demonstração: nome, preços, endereço e contatos são exemplos.</span></div></footer>
+
+<div class="bar" id="bar"><span id="barTxt"></span><a class="btn rose" href="#agenda">Agendar</a></div>
+
+<script>
+{
+const WHATS = '5543900000002';
+const cats = ['Cabelo','Unhas','Sobrancelha e cílios','Maquiagem','Depilação'];
+const servicos = [
+  {c:0,n:'Corte feminino',d:'Com lavagem e finalização',p:70,m:60},
+  {c:0,n:'Escova',d:'Lisa ou modelada',p:45,m:45},
+  {c:0,n:'Hidratação',d:'Com máscara de tratamento',p:60,m:45},
+  {c:0,n:'Coloração',d:'Raiz ou cabelo todo',p:120,m:90},
+  {c:0,n:'Mechas / luzes',d:'Inclui tonalização',p:280,m:180},
+  {c:0,n:'Progressiva',d:'Sem formol',p:220,m:150},
+  {c:1,n:'Mão',d:'Cutilagem e esmaltação',p:30,m:40},
+  {c:1,n:'Pé',d:'Cutilagem e esmaltação',p:35,m:45},
+  {c:1,n:'Unha em gel',d:'Alongamento ou banho de gel',p:120,m:120},
+  {c:1,n:'Esmaltação em gel',d:'Dura até 3 semanas',p:55,m:50},
+  {c:2,n:'Design de sobrancelha',d:'Com pinça e linha',p:35,m:30},
+  {c:2,n:'Design com henna',d:'Preenche falhas',p:50,m:40},
+  {c:2,n:'Lash lifting',d:'Curvatura natural dos cílios',p:110,m:60},
+  {c:3,n:'Maquiagem social',d:'Para festas e eventos',p:150,m:60},
+  {c:3,n:'Maquiagem de noiva',d:'Com prova antes',p:450,m:120},
+  {c:4,n:'Buço',d:'Cera ou linha',p:15,m:15},
+  {c:4,n:'Axilas',d:'Cera',p:25,m:20},
+  {c:4,n:'Perna inteira',d:'Cera',p:70,m:50}
+];
+const equipe = [
+  {n:'Fernanda Lopes',r:'Cabelo e coloração',c:'#5b1f4c'},
+  {n:'Juliana Reis',r:'Unhas e gel',c:'#e0607e'},
+  {n:'Camila Torres',r:'Sobrancelha e cílios',c:'#b98a6a'},
+  {n:'Patrícia Melo',r:'Maquiagem',c:'#8c3a74'}
+];
+const horarios = [[0,'Domingo',null],[1,'Segunda',null],[2,'Terça',[9,19]],[3,'Quarta',[9,19]],[4,'Quinta',[9,20]],[5,'Sexta',[9,20]],[6,'Sábado',[8,17]]];
+const brl = v => 'R$ ' + v.toLocaleString('pt-BR');
+const $ = id => document.getElementById(id);
+const sel = new Set();
+let cat = 0, hora = '';
+
+function renderCats(){ $('cats').innerHTML = cats.map((c,i) => `<button class="cat" role="tab" aria-selected="${i===cat}" data-i="${i}">${c}</button>`).join(''); }
+function renderSvc(){
+  $('svc').innerHTML = servicos.map((s,i) => s.c!==cat ? '' : `<button class="s" type="button" aria-pressed="${sel.has(i)}" data-i="${i}"><span class="box">${sel.has(i)?'✓':''}</span><div><strong>${s.n}</strong><small>${s.d} · ${s.m} min</small></div><span class="pr">${brl(s.p)}</span></button>`).join('');
+}
+const durTxt = m => m>=60 ? `${Math.floor(m/60)}h${m%60?String(m%60).padStart(2,'0'):''}` : `${m} min`;
+function renderPicked(){
+  const ids = [...sel];
+  $('picked').innerHTML = ids.length ? ids.map(i => `<li><span>${servicos[i].n}</span><span>${brl(servicos[i].p)}</span></li>`).join('') : '<li class="empty">Nenhum serviço escolhido ainda.</li>';
+  const tot = ids.reduce((a,i)=>a+servicos[i].p,0), dur = ids.reduce((a,i)=>a+servicos[i].m,0);
+  $('tot').textContent = brl(tot);
+  $('dur').textContent = 'Duração: ' + durTxt(dur);
+  $('bar').classList.toggle('show', ids.length>0);
+  $('barTxt').textContent = `${ids.length} ${ids.length===1?'serviço':'serviços'} · ${brl(tot)}`;
+  renderSlots(); $('wa').hidden = true;
+}
+$('cats').addEventListener('click', e => { const b = e.target.closest('.cat'); if(!b) return; cat = +b.dataset.i; renderCats(); renderSvc(); });
+$('cats').addEventListener('keydown', e => { if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return; cat=(cat+(e.key==='ArrowRight'?1:-1)+cats.length)%cats.length; renderCats(); renderSvc(); $('cats').children[cat].focus(); });
+$('svc').addEventListener('click', e => { const b = e.target.closest('.s'); if(!b) return; const i = +b.dataset.i; sel.has(i)?sel.delete(i):sel.add(i); renderSvc(); renderPicked(); });
+
+$('prof').innerHTML += equipe.map(e => `<option>${e.n}</option>`).join('');
+$('team').innerHTML = equipe.map(e => { const ini = e.n.split(' ').map(w=>w[0]).join(''); return `<div class="card"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="${e.c}"/><text x="38" y="47" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="24" fill="#fff">${ini}</text></svg><h3>${e.n}</h3><p>${e.r}</p></div>`; }).join('');
+
+const now = new Date(), today = now.getDay();
+$('hours').innerHTML = [1,2,3,4,5,6,0].map(i => { const h = horarios[i]; return `<li class="${i===today?'today':''}"><span>${h[1]}</span><span>${h[2]?h[2][0]+'h às '+h[2][1]+'h':'Fechado'}</span></li>`; }).join('');
+const pad = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dia = $('dia'); dia.min = iso(now);
+const prox = new Date(now); prox.setDate(prox.getDate()+1); while(!horarios[prox.getDay()][2]) prox.setDate(prox.getDate()+1);
+dia.value = iso(prox);
+const ocupados = ['10:00','14:30','16:00'];
+function renderSlots(){
+  const d = new Date(dia.value + 'T12:00'), h = horarios[d.getDay()]?.[2];
+  const dur = [...sel].reduce((a,i)=>a+servicos[i].m,0) || 30;
+  if (!h){ $('slots').innerHTML = '<span class="empty">Fechado neste dia. Atendemos de terça a sábado.</span>'; hora=''; return; }
+  const out = [];
+  for (let t=h[0]; t + dur/60 <= h[1]; t+=.5){ const s = `${pad(Math.floor(t))}:${t%1?'30':'00'}`; out.push(s); }
+  if (!out.includes(hora)) hora = '';
+  $('slots').innerHTML = out.length ? out.map(s => `<button type="button" aria-pressed="${s===hora}" ${ocupados.includes(s)?'disabled aria-label="'+s+' ocupado"':''}>${s}</button>`).join('') : '<span class="empty">Sem horário para essa duração neste dia.</span>';
+}
+$('slots').addEventListener('click', e => { const b = e.target.closest('button'); if(!b||b.disabled) return; hora = b.textContent; renderSlots(); $('wa').hidden = true; });
+dia.addEventListener('change', () => { hora=''; renderSlots(); });
+
+$('enviar').addEventListener('click', () => {
+  const nome = $('nome').value.trim(), err = $('err');
+  if (!sel.size) return err.textContent = 'Escolha pelo menos um serviço.';
+  if (!nome) { $('nome').focus(); return err.textContent = 'Digite seu nome.'; }
+  if (!hora) return err.textContent = 'Escolha um horário disponível.';
+  err.textContent = '';
+  const ids = [...sel], tot = ids.reduce((a,i)=>a+servicos[i].p,0), dur = ids.reduce((a,i)=>a+servicos[i].m,0);
+  const data = new Date(dia.value+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
+  const p = $('prof').value;
+  const L = [`Olá! Sou ${nome} e quero agendar:`, ...ids.map(i=>`• ${servicos[i].n} (${brl(servicos[i].p)})`), `Total: ${brl(tot)} · cerca de ${durTxt(dur)}`, `Dia: ${data} às ${hora}`];
+  if (p!=='Sem preferência') L.push(`Com: ${p}`);
+  const a = $('wa'); a.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(L.join('\n'))}`; a.hidden = false; a.focus();
+});
+
+renderCats(); renderSvc(); renderPicked();
+}
+</script>
+</body>
+</html>
